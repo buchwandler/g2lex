@@ -1,0 +1,19 @@
+rows:
+  - sha: 33bacf7c446025e581e2aeb9f2ee300fef164629
+    inspected: false
+    inspected_paths:
+      - README.md
+      - benchmarks/provenance.py
+      - docs/provenance.md
+      - g2lex/__init__.py
+      - g2lex/layers.py
+      - g2lex/lexicon.py
+      - g2lex/provenance.py
+      - tests/test_provenance.py
+    observed_behavior: ""
+    public_impact: unknown
+    decision: needs_review
+    target_entry_key: null
+    target_entry_id: null
+    notes: ""
+    stale: false

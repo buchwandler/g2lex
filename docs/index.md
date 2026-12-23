@@ -15,6 +15,7 @@ binary-format-v1
 python-api
 cli
 layering
+provenance
 package-resources
 compatibility
 experimental-reduction

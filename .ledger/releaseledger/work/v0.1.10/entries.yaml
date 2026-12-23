@@ -1,0 +1,32 @@
+schema: releaseledger.entry-batch.v1
+operation: create
+schema_version: 1
+object_type: release_entry_batch
+release_version: v0.1.10
+git_base_ref: 548be0d3bdae70dff14e405d7e5194f3a9aa4507
+git_base_sha: 548be0d3bdae70dff14e405d7e5194f3a9aa4507
+git_head_ref: 33bacf7c446025e581e2aeb9f2ee300fef164629
+git_head_sha: 33bacf7c446025e581e2aeb9f2ee300fef164629
+git_object_format: sha1
+include_merges: nontrivial
+entries:
+  - kind: added
+    summary: Added optional per-pronunciation provenance sidecars with source metadata, asset validation, and provenance-aware lookup
+    status: accepted
+    source_refs:
+      - git:33bacf7c446025e581e2aeb9f2ee300fef164629
+    paths:
+      - README.md
+      - benchmarks/provenance.py
+      - docs/provenance.md
+      - g2lex/__init__.py
+      - g2lex/layers.py
+      - g2lex/lexicon.py
+      - g2lex/provenance.py
+      - tests/test_provenance.py
+    sources:
+      - git:33bacf7c446025e581e2aeb9f2ee300fef164629
+    prs: []
+    issues: []
+    contributors:
+      - "@holgern"

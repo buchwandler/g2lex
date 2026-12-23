@@ -1,0 +1,36 @@
+schema_version: 1
+object_type: commit_audit_sheet
+versioning:
+  schema_version: 1
+  revision: 1
+release_version: v0.1.10
+git_base_ref: v0.1.9
+git_base_sha: 548be0d3bdae70dff14e405d7e5194f3a9aa4507
+git_head_ref: HEAD
+git_head_sha: 33bacf7c446025e581e2aeb9f2ee300fef164629
+git_range: 548be0d3bdae70dff14e405d7e5194f3a9aa4507..33bacf7c446025e581e2aeb9f2ee300fef164629
+commit_count: 1
+rows:
+  - sha: 33bacf7c446025e581e2aeb9f2ee300fef164629
+    source_ref: git:33bacf7c446025e581e2aeb9f2ee300fef164629
+    short_sha: 33bacf7
+    changed_paths:
+      - README.md
+      - benchmarks/provenance.py
+      - docs/provenance.md
+      - g2lex/__init__.py
+      - g2lex/layers.py
+      - g2lex/lexicon.py
+      - g2lex/provenance.py
+      - tests/test_provenance.py
+    stats:
+      files_changed: 8
+      insertions: 1584
+      deletions: 0
+    inspected: false
+    inspected_paths: []
+    observed_behavior: ""
+    public_impact: unknown
+    decision: needs_review
+    stale: false
+    evidence_subject: "feat: add provenance"
