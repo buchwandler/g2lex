@@ -51,6 +51,7 @@ Supported Python versions are 3.10 through 3.14.
 - mmap-backed lazy lookup
 - Block compression with a bounded runtime cache
 - Source SHA-256 and logical SHA-256 metadata
+- Optional, indexed per-pronunciation provenance sidecars with exact asset binding
 - JSON, JSONL, TSV, IPA TSV, Kokoro JSON, CMUdict, MFA, PLS subset, and SQLite adapters
 - Lexicon diffing and layering
 - Importlib resource loading
@@ -132,6 +133,10 @@ with g2lex.open_traversable(resource) as lexicon:
 The `g2lex.kokoro` module is retained only as a deprecated compatibility helper. It
 does not retain live lexicon handles or own consumer profiles. New consumers should
 open resources with the generic APIs and construct their own `LexiconLayer` stack.
+
+## Per-pronunciation provenance
+
+G2Lex supports optional, versioned per-pronunciation provenance sidecars without changing value-only lookup or the G2Lex v1 asset format. See [the provenance schema, API, and compatibility contract](docs/provenance.md).
 
 ## Source adapters
 

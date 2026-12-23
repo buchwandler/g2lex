@@ -63,6 +63,27 @@ class CaseAliasMapping(Mapping[str, LexiconValue]):
             return False
         return word in self.raw or self._alias_owner(word) is not None
 
+    def lookup_provenance(
+        self,
+        word: str,
+        *,
+        sidecar: Any = None,
+        selector: str | None = None,
+        variant_index: int = 0,
+        default_tag: str = "DEFAULT",
+    ) -> Any:
+        """Return provenance for a stored spelling or its generated case alias."""
+        from .provenance import lookup_provenance
+
+        return lookup_provenance(
+            self,
+            word,
+            sidecar=sidecar,
+            selector=selector,
+            variant_index=variant_index,
+            default_tag=default_tag,
+        )
+
     def __iter__(self) -> Iterator[str]:
         for word in self.raw:
             yield word
@@ -160,6 +181,27 @@ class LayeredLexicon(Mapping[str, LexiconValue]):
     def __contains__(self, word: object) -> bool:
         self._ensure_open()
         return isinstance(word, str) and any(word in layer.lexicon for layer in self.layers)
+
+    def lookup_provenance(
+        self,
+        word: str,
+        *,
+        sidecar: Any = None,
+        selector: str | None = None,
+        variant_index: int = 0,
+        default_tag: str = "DEFAULT",
+    ) -> Any:
+        """Return provenance from the first layer containing the word."""
+        from .provenance import lookup_provenance
+
+        return lookup_provenance(
+            self,
+            word,
+            sidecar=sidecar,
+            selector=selector,
+            variant_index=variant_index,
+            default_tag=default_tag,
+        )
 
     def __iter__(self) -> Iterator[str]:
         self._ensure_open()

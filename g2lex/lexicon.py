@@ -181,6 +181,28 @@ class Lexicon(Mapping[str, LexiconValue]):
             return value[default_tag]
         return missing
 
+    def lookup_provenance(
+        self,
+        word: str,
+        *,
+        sidecar: Any = None,
+        selector: str | None = None,
+        variant_index: int = 0,
+        default_tag: str = "DEFAULT",
+    ) -> Mapping[str, object] | None:
+        """Return provenance for one selected pronunciation occurrence."""
+        self._ensure_open()
+        from .provenance import lookup_provenance
+
+        return lookup_provenance(
+            self,
+            word,
+            sidecar=sidecar,
+            selector=selector,
+            variant_index=variant_index,
+            default_tag=default_tag,
+        )
+
     def close(self) -> None:
         if self._closed:
             return
